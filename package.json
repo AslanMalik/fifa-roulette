@@ -1,0 +1,1 @@
+{ "name": "fc27-team-roulette", "private": true, "scripts": { "test": "node --test" } }

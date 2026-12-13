@@ -1,0 +1,126 @@
+// Рейтинги FC 27 с fifaindex.com/teams, сняты 13.12.2026.
+// Строка: [название, лига, OVR, АТК, ПЗ, ЗАЩ, номер эмблемы]
+(function () {
+  const list = rows => rows.map(([name, league, ovr, att, mid, def, logo]) => ({ name, league, ovr, att, mid, def, logo }));
+
+  const EN = 'Англия', ES = 'Испания', DE = 'Германия', IT = 'Италия', FR = 'Франция', NT = 'Сборная';
+
+  const TEAMS = {
+    clubs: {
+      '5': list([
+        ['Real Madrid', ES, 85, 86, 86, 83, 243],
+        ['FC Barcelona', ES, 85, 86, 85, 83, 241],
+        ['Arsenal', EN, 85, 83, 85, 83, 1],
+        ['Paris Saint-Germain', FR, 85, 87, 85, 86, 73],
+        ['Bayern München', DE, 84, 90, 84, 84, 21],
+        ['Manchester City', EN, 84, 87, 84, 84, 10],
+        ['Atlético de Madrid', ES, 83, 84, 83, 81, 240],
+        ['Liverpool', EN, 83, 85, 83, 81, 9],
+      ]),
+      '4.5': list([
+        ['Manchester United', EN, 82, 83, 83, 80, 11],
+        ['Inter', IT, 82, 83, 83, 81, 131682],
+        ['Borussia Dortmund', DE, 81, 85, 80, 80, 22],
+        ['Napoli', IT, 81, 79, 83, 79, 48],
+        ['Chelsea', EN, 81, 81, 82, 79, 5],
+        ['Tottenham Hotspur', EN, 81, 80, 80, 81, 18],
+        ['Milano FC', IT, 80, 80, 79, 79, 131681],
+        ['Roma', IT, 80, 83, 78, 81, 52],
+        ['Juventus', IT, 80, 78, 78, 80, 45],
+        ['Bayer Leverkusen', DE, 79, 80, 79, 79, 32],
+        ['Athletic Club', ES, 79, 79, 78, 80, 448],
+        ['Villarreal', ES, 79, 80, 79, 78, 483],
+        ['Real Betis', ES, 79, 79, 80, 78, 449],
+        ['Newcastle United', EN, 79, 79, 78, 81, 13],
+        ['RB Leipzig', DE, 79, 78, 78, 80, 112172],
+        ['Sunderland', EN, 79, 78, 78, 79, 106],
+        ['Crystal Palace', EN, 79, 79, 79, 78, 1799],
+        ['Nottingham Forest', EN, 79, 79, 78, 79, 14],
+        ['Aston Villa', EN, 79, 79, 78, 79, 2],
+        ['Atalanta', IT, 79, 79, 78, 77, 115845],
+      ]),
+      // Strasbourg на fifaindex 3,5★: добавлен, чтобы команд было чётно.
+      '4': list([
+        ['Real Sociedad', ES, 78, 81, 78, 77, 457],
+        ['Brentford', EN, 78, 79, 79, 78, 1925],
+        ['Everton', EN, 78, 76, 79, 77, 7],
+        ['Bournemouth', EN, 78, 79, 78, 77, 1943],
+        ['Brighton', EN, 78, 74, 77, 79, 1808],
+        ['Leeds United', EN, 77, 77, 78, 76, 8],
+        ['Hoffenheim', DE, 77, 77, 77, 76, 10029],
+        ['Lyon', FR, 77, 75, 77, 76, 66],
+        ['Celta Vigo', ES, 77, 80, 76, 77, 450],
+        ['Rennes', FR, 77, 79, 77, 76, 74],
+        ['Lazio', IT, 77, 76, 78, 74, 115841],
+        ['Fulham', EN, 77, 75, 76, 77, 144],
+        ['Monaco', FR, 77, 75, 77, 75, 69],
+        ['Rayo Vallecano', ES, 77, 75, 78, 76, 480],
+        ['Osasuna', ES, 77, 78, 75, 77, 479],
+        ['Fiorentina', IT, 76, 74, 75, 74, 110374],
+        ['Marseille', FR, 76, 77, 76, 76, 219],
+        ['Freiburg', DE, 76, 77, 75, 76, 25],
+        ['Ipswich Town', EN, 76, 75, 77, 74, 94],
+        ['Valencia', ES, 76, 75, 77, 76, 461],
+        ['Mainz 05', DE, 76, 74, 78, 74, 169],
+        ['Bologna', IT, 76, 77, 76, 75, 189],
+        ['Lens', FR, 76, 78, 75, 77, 64],
+        ['Lille', FR, 76, 77, 76, 77, 65],
+        ['Sevilla', ES, 75, 75, 76, 75, 481],
+        ['Sassuolo', IT, 75, 76, 72, 72, 111974],
+        ['Paris FC', FR, 75, 77, 75, 74, 111817],
+        ['Eintracht Frankfurt', DE, 75, 82, 75, 73, 1824],
+        ['Torino', IT, 75, 77, 73, 75, 54],
+        ['Deportivo', ES, 75, 79, 74, 75, 242],
+        ['Mönchengladbach', DE, 75, 76, 74, 74, 23],
+        ['Nice', FR, 75, 76, 73, 71, 72],
+        ['Espanyol', ES, 75, 75, 75, 74, 452],
+        ['Strasbourg', FR, 74, 70, 73, 72, 76],
+      ]),
+    },
+    nations: {
+      // Argentina на fifaindex 4,5★: перенесена сюда, чтобы команд было чётно.
+      '5': list([
+        ['Spain', NT, 86, 86, 86, 84, 1362],
+        ['France', NT, 86, 87, 85, 85, 1335],
+        ['England', NT, 84, 85, 86, 84, 1318],
+        ['Brazil', NT, 84, 86, 82, 83, 1370],
+        ['Germany', NT, 84, 83, 84, 85, 1337],
+        ['Portugal', NT, 84, 83, 86, 84, 1354],
+        ['Italy', NT, 83, 79, 84, 82, 1343],
+        ['Argentina', NT, 82, 86, 83, 80, 1369],
+      ]),
+      // Poland на fifaindex 4★: добавлена вместо Аргентины.
+      '4.5': list([
+        ['Netherlands', NT, 82, 80, 83, 82, 105035],
+        ['Belgium', NT, 81, 82, 82, 78, 1325],
+        ['Croatia', NT, 80, 81, 79, 79, 1328],
+        ['Denmark', NT, 79, 78, 80, 77, 1331],
+        ['Morocco', NT, 79, 79, 79, 77, 111111],
+        ['Türkiye', NT, 79, 79, 81, 79, 1365],
+        ['Switzerland', NT, 79, 77, 78, 78, 1364],
+        ['Norway', NT, 79, 80, 81, 76, 1352],
+        ['Uruguay', NT, 79, 76, 80, 77, 1377],
+        ['Poland', NT, 78, 80, 76, 77, 1353],
+      ]),
+      '4': list([
+        ['Sweden', NT, 78, 83, 75, 77, 1363],
+        ['Colombia', NT, 78, 80, 79, 78, 111109],
+        ['United States', NT, 78, 78, 78, 78, 1387],
+        ['Austria', NT, 78, 76, 78, 79, 1322],
+        ['Japan', NT, 77, 78, 78, 77, 1411],
+        ['Greece', NT, 77, 79, 76, 76, 1338],
+        ['Ukraine', NT, 77, 76, 76, 76, 1366],
+        ['Mexico', NT, 77, 79, 76, 75, 1386],
+        ['Scotland', NT, 76, 77, 77, 75, 1359],
+        ['Czechia', NT, 76, 75, 75, 76, 1330],
+        ['Paraguay', NT, 76, 76, 75, 75, 1375],
+        ['Congo DR', NT, 75, 77, 73, 74, 111545],
+        ['Wales', NT, 75, 73, 76, 74, 1367],
+        ['Ghana', NT, 75, 68, 76, 73, 111462],
+      ]),
+    },
+  };
+
+  if (typeof module !== 'undefined') module.exports = TEAMS;
+  else globalThis.TEAMS = TEAMS;
+})();
