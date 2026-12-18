@@ -48,20 +48,19 @@
   #p1 { top: 0; height: calc(50% + 30px); }
   #p2 { --kit: #8e0b3f; top: calc(50% - 52px); bottom: 0; clip-path: polygon(0 80px, 100% 24px, 100% 100%, 0 100%); }
 
-  /* фото занимает верх половины и растворяется в размытом фоне из него же: под ним остаётся место для названия */
-  .shot, .shotbg { position: absolute; left: 0; width: 100%; object-fit: cover; pointer-events: none; }
-  .shotbg { top: 0; height: 100%; transform: scale(1.15); filter: blur(22px) brightness(.62); }
+  /* фото занимает верх половины и плавно уходит в тёмный фон: под ним остаётся место для названия */
+  .shot { position: absolute; left: 0; width: 100%; object-fit: cover; pointer-events: none; }
   #p1 .shot {
     top: 0;
-    height: calc(100% - 30px);
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
-    mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+    height: calc(100% - 96px);
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
   }
   #p2 .shot {
     top: 108px;
-    height: calc(100% - 108px);
-    -webkit-mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 44px), transparent);
-    mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 44px), transparent);
+    height: calc(100% - 108px - 14px);
+    -webkit-mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 70px), transparent);
+    mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 70px), transparent);
   }
   .fade {
     position: absolute;
@@ -89,25 +88,26 @@
   .spinning #p2 .badge { top: calc(42% - var(--reel) / 2); }
   .spinning .name { font-size: 30px; }
 
-  /* чья это команда и сколько побед */
-  .tag {
+  /* счёт: по обе стороны от кнопки, на жёлтой полосе */
+  .score {
     position: absolute;
+    z-index: 2;
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    padding: 2px 12px 4px;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    align-items: center;
     border-radius: 16px;
-    background: #fff;
-    color: var(--ink);
-    text-align: center;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
   }
-  .tag b { display: block; font: 800 22px/1.15 var(--display); }
-  .tag span { display: block; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  #p1 .tag { left: calc(16px + var(--crest) + 8px); top: calc(max(16px, env(safe-area-inset-top)) + (var(--crest) - 32px) / 2); background: var(--kickoff); }
-  #p2 .tag { right: 16px; top: calc(76px + var(--crest) + 8px); }
-  .spinning #p1 .tag { left: 16px; top: max(16px, env(safe-area-inset-top)); }
-  .spinning #p2 .tag { right: 16px; top: 84px; }
+  .score b { font: 800 22px/1 var(--display); text-transform: uppercase; color: var(--kickoff); }
+  #score1 { left: 12px; top: calc(50% + 3px); }
+  #score2 { right: 12px; top: calc(50% - 35px); }
 
   .caption { position: absolute; display: flex; flex-direction: column; gap: 8px; width: calc(100% - 32px); }
   #p1 .caption { left: 16px; bottom: 90px; align-items: flex-start; }
@@ -198,11 +198,7 @@
     .name { font-size: clamp(28px, min(11vw, 6.8vh), 46px); }
     #p1 .caption { bottom: 90px; gap: 6px; }
     #p2 .badge { top: 72px; }
-    #p2 .tag { top: calc(72px + var(--crest) + 8px); }
     .pill { min-height: 36px; padding: 0 12px; }
-  }
-  @media (max-width: 350px) {
-    #p1 .tag { left: 16px; top: calc(max(16px, env(safe-area-inset-top)) + var(--crest) + 8px); }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
@@ -218,6 +214,9 @@
     <div class="half" id="p2"></div>
     <div class="seam"></div>
   </section>
+
+  <p class="score" id="score1"><b>Я</b><span>0</span></p>
+  <p class="score" id="score2"><b>ДРУГ</b><span>0</span></p>
 
   <button class="pill chip" id="open-menu" type="button"></button>
   <button class="kickoff" id="spin" type="button">Крутить</button>
@@ -270,11 +269,9 @@
 </dialog>
 
 <template id="side">
-  <img class="shotbg" alt="" hidden>
   <img class="shot" alt="" hidden>
   <div class="fade"></div>
   <div class="badge"><div class="reel"></div></div>
-  <div class="tag"><b></b><span></span></div>
   <div class="caption">
     <p class="name"></p>
     <button class="pill win" type="button" hidden></button>
@@ -320,7 +317,6 @@
 
   sides.forEach((side, i) => {
     side.append($('side').content.cloneNode(true));
-    side.querySelector('.tag b').textContent = PLAYERS[i].name;
     side.querySelector('.win').addEventListener('click', () => {
       const match = state.current[basketKey()];
       commit(match && match.winner === i ? Game.undo(state) : Game.mark(state, i));
@@ -346,25 +342,16 @@
   }
   const textOn = color => isLight(color) ? '#10142a' : '#ffffff';
 
-  // Фото всегда видно целиком: лицо не обрезается, по бокам его продолжает размытый фон.
-  function fitShot(shot) {
-    shot.style.objectFit = 'contain';
-    shot.style.objectPosition = '50% 0%';
-  }
-
   function paint(side, team) {
     const shot = side.querySelector('.shot');
-    const bg = side.querySelector('.shotbg');
-    shot.hidden = bg.hidden = !team;
+    shot.hidden = !team;
     if (!team) {
       side.style.removeProperty('--kit');
       return;
     }
     shot.src = shotUrl(team);
     shot.alt = FACES[team.logo][1];
-    bg.src = shot.src;
-    bg.style.objectPosition = `${SHOTS[team.logo]}% 0%`;
-    fitShot(shot);
+    shot.style.objectPosition = `${SHOTS[team.logo]}% 18%`;
     // Фото не красим в цвет формы: под названием только тёмная подложка.
     side.style.setProperty('--kit', '#0a0a12');
   }
@@ -388,9 +375,10 @@
       size = Math.round(size * Math.max(.6, 11 / el.textContent.length));
       el.style.fontSize = `${size}px`;
     }
-    const tag = el.closest('.half').querySelector('.tag');
-    const tooBig = () => el.scrollWidth > el.clientWidth || el.offsetHeight > size * 2.3
-      || el.getBoundingClientRect().top < tag.getBoundingClientRect().bottom + 6;
+    const badge = el.closest('.half').querySelector('.badge');
+    const clear = () => versus.classList.contains('spinning')
+      || el.getBoundingClientRect().top >= badge.getBoundingClientRect().bottom + 6;
+    const tooBig = () => el.scrollWidth > el.clientWidth || el.offsetHeight > size * 2.3 || !clear();
     while (size > 20 && tooBig()) el.style.fontSize = `${--size}px`;
   }
   addEventListener('resize', () => document.querySelectorAll('.name').forEach(fitName));
@@ -413,7 +401,8 @@
       const name = side.querySelector('.name');
       name.textContent = team ? team.name : 'Кто выпадет?';
       fitName(name);
-      side.querySelector('.tag span').textContent = `побед: ${state.score[i]}`;
+      $('score' + (i + 1)).lastElementChild.textContent = state.score[i];
+      $('score' + (i + 1)).title = `Побед: ${state.score[i]}`;
       const win = side.querySelector('.win');
       win.hidden = !team || (winner !== null && winner !== i);
       win.textContent = winner === i ? '✓ Победа' : PLAYERS[i].win;
@@ -445,7 +434,7 @@
     const random = () => pool[Math.floor(Math.random() * pool.length)];
     const strip = [...Array.from({ length }, random), target];
     reel.replaceChildren(...strip.map(cell));
-    const distance = reel.firstElementChild.offsetHeight * length;
+    const distance = reel.firstElementChild.getBoundingClientRect().height * length;
     reel.animate(
       [{ transform: 'translateY(0)' }, { transform: `translateY(-${distance}px)` }],
       { duration, easing: 'cubic-bezier(.12, .7, .2, 1)', fill: 'forwards' });
