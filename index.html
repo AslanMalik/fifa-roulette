@@ -50,7 +50,15 @@
 
   /* фото на всю половину, без затемнения: читаемость названия даёт только тень букв */
   .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  #p2 .shot { top: 80px; height: calc(100% - 80px); }
+  /* нижнее фото начинается под кнопкой; полоса над ним окрашена в цвета его верхней кромки */
+  .cap { position: absolute; inset: 0 0 auto; height: 70px; pointer-events: none; }
+  #p1 .cap { display: none; }
+  #p2 .shot {
+    top: 46px;
+    height: calc(100% - 46px);
+    -webkit-mask-image: linear-gradient(transparent, #000 14px);
+    mask-image: linear-gradient(transparent, #000 14px);
+  }
 
   /* эмблема: маленькая в углу, во время прокрутки крупная по центру */
   .badge {
@@ -125,16 +133,16 @@
   }
   .kickoff {
     position: absolute;
-    top: calc(50% - 56px);
-    left: calc(50% - 56px);
+    top: calc(50% - 46px);
+    left: calc(50% - 46px);
     z-index: 2;
-    width: 112px;
-    height: 112px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
-    border: 6px solid var(--kickoff);
+    border: 5px solid var(--kickoff);
     background: var(--ink);
     color: var(--kickoff);
-    font: 800 24px/1.1 var(--display);
+    font: 800 20px/1.1 var(--display);
     text-transform: uppercase;
     box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
   }
@@ -250,6 +258,7 @@
 </dialog>
 
 <template id="side">
+  <div class="cap" hidden></div>
   <img class="shot" alt="" hidden>
   <div class="badge"><div class="reel"></div></div>
   <div class="caption">
@@ -262,6 +271,7 @@
 <script src="colors.js"></script>
 <script src="faces.js"></script>
 <script src="shots.js"></script>
+<script src="tops.js"></script>
 <script src="pick.js"></script>
 <script src="game.js"></script>
 <script>
@@ -324,7 +334,8 @@
 
   function paint(side, team) {
     const shot = side.querySelector('.shot');
-    shot.hidden = !team;
+    const cap = side.querySelector('.cap');
+    shot.hidden = cap.hidden = !team;
     if (!team) {
       side.style.removeProperty('--kit');
       return;
@@ -332,6 +343,7 @@
     shot.src = shotUrl(team);
     shot.alt = FACES[team.logo][1];
     shot.style.objectPosition = `${SHOTS[team.logo]}% 18%`;
+    cap.style.background = `linear-gradient(90deg, ${TOPS[team.logo].join(', ')})`;
     // Фото не красим в цвет формы: под названием только тёмная подложка.
     side.style.setProperty('--kit', '#0a0a12');
   }
