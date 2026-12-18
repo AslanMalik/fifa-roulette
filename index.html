@@ -48,27 +48,8 @@
   #p1 { top: 0; height: 50%; }
   #p2 { --kit: #8e0b3f; top: 50%; bottom: 0; }
 
-  /* фото занимает верх половины и плавно уходит в тёмный фон: под ним остаётся место для названия */
-  .shot { position: absolute; left: 0; width: 100%; object-fit: cover; pointer-events: none; }
-  #p1 .shot {
-    top: 0;
-    height: calc(100% - 70px);
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
-    mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
-  }
-  #p2 .shot {
-    top: 56px;
-    height: calc(100% - 56px - 14px);
-    -webkit-mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 70px), transparent);
-    mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 70px), transparent);
-  }
-  .fade {
-    position: absolute;
-    inset: auto 0 0;
-    height: 34%;
-    background: linear-gradient(transparent, rgba(10, 10, 18, .45));
-    pointer-events: none;
-  }
+  /* фото на всю половину, без затемнения: читаемость названия даёт только тень букв */
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 
   /* эмблема: маленькая в углу, во время прокрутки крупная по центру */
   .badge {
@@ -116,7 +97,7 @@
     align-self: stretch;
     font: 800 clamp(30px, min(15vw, 7.6vh), 70px)/1.02 var(--display);
     text-transform: uppercase;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 2px 20px rgba(0, 0, 0, .55);
+    text-shadow: 0 2px 3px rgba(0, 0, 0, .65), 0 3px 22px rgba(0, 0, 0, .75);
   }
   .pill {
     min-height: 40px;
@@ -269,7 +250,6 @@
 
 <template id="side">
   <img class="shot" alt="" hidden>
-  <div class="fade"></div>
   <div class="badge"><div class="reel"></div></div>
   <div class="caption">
     <p class="name"></p>
