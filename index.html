@@ -45,20 +45,20 @@
     background: var(--kit);
     transition: background-color .45s, color .45s;
   }
-  #p1 { top: 0; height: calc(50% + 30px); }
-  #p2 { --kit: #8e0b3f; top: calc(50% - 52px); bottom: 0; clip-path: polygon(0 80px, 100% 24px, 100% 100%, 0 100%); }
+  #p1 { top: 0; height: 50%; }
+  #p2 { --kit: #8e0b3f; top: 50%; bottom: 0; }
 
   /* фото занимает верх половины и плавно уходит в тёмный фон: под ним остаётся место для названия */
   .shot { position: absolute; left: 0; width: 100%; object-fit: cover; pointer-events: none; }
   #p1 .shot {
     top: 0;
-    height: calc(100% - 96px);
+    height: calc(100% - 70px);
     -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
     mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
   }
   #p2 .shot {
-    top: 108px;
-    height: calc(100% - 108px - 14px);
+    top: 56px;
+    height: calc(100% - 56px - 14px);
     -webkit-mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 70px), transparent);
     mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 70px), transparent);
   }
@@ -79,7 +79,7 @@
     filter: drop-shadow(0 0 3px rgba(255, 255, 255, .5)) drop-shadow(0 6px 14px rgba(0, 0, 0, .4));
   }
   #p1 .badge { left: 16px; top: max(16px, env(safe-area-inset-top)); }
-  #p2 .badge { right: 16px; top: 76px; }
+  #p2 .badge { right: 16px; top: 68px; }
   .reel > div { width: var(--crest); height: var(--crest); display: grid; place-items: center; }
   .reel img { width: 100%; height: 100%; object-fit: contain; }
   .spinning .badge, .spinning #p1 .badge, .spinning #p2 .badge { --crest: var(--reel); left: calc(50% - var(--reel) / 2); right: auto; }
@@ -106,11 +106,11 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
   }
   .score b { font: 800 22px/1 var(--display); text-transform: uppercase; color: var(--kickoff); }
-  #score1 { left: 12px; top: calc(50% + 3px); }
-  #score2 { right: 12px; top: calc(50% - 35px); }
+  #score1 { left: 12px; top: calc(50% - 16px); }
+  #score2 { right: 12px; top: calc(50% - 16px); }
 
   .caption { position: absolute; display: flex; flex-direction: column; gap: 8px; width: calc(100% - 32px); }
-  #p1 .caption { left: 16px; bottom: 90px; align-items: flex-start; }
+  #p1 .caption { left: 16px; bottom: 70px; align-items: flex-start; }
   #p2 .caption { right: 16px; bottom: max(14px, env(safe-area-inset-bottom)); align-items: flex-end; text-align: right; }
   .name {
     align-self: stretch;
@@ -135,11 +135,10 @@
   .seam {
     position: absolute;
     left: 0;
-    top: calc(50% - 52px);
+    top: calc(50% - 24px);
     width: 100%;
-    height: 104px;
+    height: 48px;
     background: var(--kickoff);
-    clip-path: polygon(0 56px, 100% 0, 100% 48px, 0 104px);
     pointer-events: none;
   }
   .kickoff {
@@ -196,8 +195,8 @@
   @media (max-height: 720px) {
     :root { --crest: 52px; }
     .name { font-size: clamp(28px, min(11vw, 6.8vh), 46px); }
-    #p1 .caption { bottom: 90px; gap: 6px; }
-    #p2 .badge { top: 72px; }
+    #p1 .caption { bottom: 66px; gap: 6px; }
+    #p2 .badge { top: 64px; }
     .pill { min-height: 36px; padding: 0 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
