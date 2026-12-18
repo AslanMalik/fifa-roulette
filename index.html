@@ -51,10 +51,10 @@
   .shot { position: absolute; left: 0; width: 100%; object-fit: cover; pointer-events: none; }
   #p1 .shot { top: 0; height: calc(100% - 30px); }
   #p2 .shot {
-    top: 80px;
-    height: calc(100% - 80px);
-    -webkit-mask-image: linear-gradient(transparent, #000 48px);
-    mask-image: linear-gradient(transparent, #000 48px);
+    top: 104px;
+    height: calc(100% - 104px);
+    -webkit-mask-image: linear-gradient(transparent, #000 16px);
+    mask-image: linear-gradient(transparent, #000 16px);
   }
   .fade {
     position: absolute;
@@ -70,13 +70,14 @@
     width: var(--crest);
     height: var(--crest);
     overflow: hidden;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .4));
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, .5)) drop-shadow(0 6px 14px rgba(0, 0, 0, .4));
   }
   #p1 .badge { left: 16px; top: max(16px, env(safe-area-inset-top)); }
   #p2 .badge { right: 16px; top: 76px; }
   .reel > div { width: var(--crest); height: var(--crest); display: grid; place-items: center; }
   .reel img { width: 100%; height: 100%; object-fit: contain; }
-  .spinning .badge { --crest: var(--reel); left: calc(50% - var(--reel) / 2); right: auto; }
+  .spinning .badge, .spinning #p1 .badge, .spinning #p2 .badge { --crest: var(--reel); left: calc(50% - var(--reel) / 2); right: auto; }
+  .spinning #p1 .caption, .spinning #p2 .caption { left: 16px; right: auto; align-items: center; text-align: center; }
   .spinning #p1 .badge { top: calc(34% - var(--reel) / 2); }
   .spinning #p2 .badge { top: calc(42% - var(--reel) / 2); }
   .spinning .name { font-size: 30px; }
@@ -84,15 +85,17 @@
   /* чья это команда и сколько побед */
   .tag {
     position: absolute;
-    min-width: 104px;
-    padding: 4px 12px 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 2px 12px 4px;
     border-radius: 16px;
     background: #fff;
     color: var(--ink);
     text-align: center;
     box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
   }
-  .tag b { display: block; font: 800 32px/1.15 var(--display); }
+  .tag b { display: block; font: 800 22px/1.15 var(--display); }
   .tag span { display: block; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
   #p1 .tag { left: 16px; top: calc(max(16px, env(safe-area-inset-top)) + var(--crest) + 12px); background: var(--kickoff); }
   #p2 .tag { right: 16px; top: calc(76px + var(--crest) + 12px); }
@@ -185,8 +188,6 @@
 
   @media (max-height: 720px) {
     :root { --crest: 52px; }
-    .tag { display: flex; align-items: baseline; gap: 8px; padding: 2px 12px 4px; }
-    .tag b { font-size: 22px; }
     .name { font-size: clamp(28px, min(11vw, 6.8vh), 46px); }
     #p1 .caption { bottom: 90px; gap: 6px; }
     #p2 .badge { top: 72px; }
@@ -343,7 +344,7 @@
     }
     shot.src = shotUrl(team);
     shot.alt = FACES[team.logo][1];
-    shot.style.objectPosition = `${SHOTS[team.logo]}% 12%`;
+    shot.style.objectPosition = `${SHOTS[team.logo]}% ${side.id === 'p2' ? 0 : 12}%`;
     // Фото не красим в цвет формы: под названием только тёмная подложка.
     side.style.setProperty('--kit', '#0a0a12');
   }
@@ -363,6 +364,10 @@
   function fitName(el) {
     el.style.fontSize = '';
     let size = parseFloat(getComputedStyle(el).fontSize);
+    if (!versus.classList.contains('spinning') && el.textContent.length > 11) {
+      size = Math.round(size * Math.max(.6, 11 / el.textContent.length));
+      el.style.fontSize = `${size}px`;
+    }
     const tag = el.closest('.half').querySelector('.tag');
     const tooBig = () => el.scrollWidth > el.clientWidth || el.offsetHeight > size * 2.3
       || el.getBoundingClientRect().top < tag.getBoundingClientRect().bottom + 6;
